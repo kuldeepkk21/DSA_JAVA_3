@@ -1,4 +1,6 @@
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 
 public class Array_2 {
     public static void main(String[] args) {
@@ -55,35 +57,37 @@ public class Array_2 {
 //            System.out.print(el+" ");
 //        }
 
-        // union of 2 array elements
         int[] arr1 = {1,2,3,4,5};
         int[] arr2 = {2,5,7,8,1,5};
-        int[] newarr = new int[arr1.length + arr2.length];
 
+        // Union of 2 arrays
+        HashSet<Integer> set = new HashSet<>();
         for (int i=0; i < arr1.length; i++) {
-            newarr[i] = arr1[i];
+            set.add(arr1[i]);
         }
         for (int j=0; j < arr2.length; j++) {
-            newarr[arr1.length+j] = arr2[j];
+            set.add(arr2[j]);
         }
-
-        HashMap<Integer, Integer> freq = new HashMap<>();
-        for (int key : newarr) {
-            freq.put(key, freq.getOrDefault(key, 0) + 1);
-        }
-        for (int i : freq.keySet()) {
-            System.out.print(i+" ");
+        System.out.println(set.size());
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            System.out.print(it.next()+" ");
         }
         System.out.println();
 
-        int[] aray = new int[freq.size()];
-        int k = 0;
-        for (int i : freq.keySet()) {
-            aray[k] = i;
-            k++;
+        // intersection of 2 arrays
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i=0; i < arr1.length; i++) {
+            map.put(arr1[i], map.getOrDefault(arr1[i], 0)+1);
         }
-        System.out.println(k);
-
+        for (int j=0; j < arr2.length; j++) {
+            map.put(arr2[j], map.getOrDefault(arr2[j], 0)+1);
+        }
+        for (int k : map.keySet()) {
+            if (map.get(k) > 1) {
+                System.out.print(k+" ");
+            }
+        }
 
         // highest & lowest freq. elements in array
 //        int[] arr = {1,1,2,2,2,3,3,3,3,4,5,5};
